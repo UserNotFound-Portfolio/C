@@ -21,6 +21,7 @@ int main( void ){
     int tiempo, contraseña;
     int lectura;
     int intentos = 0;
+    int bloqueado = 0; // 0 = se puede probar el PIN, 1 = bloqueado
 
     while(res != 6){
 
@@ -186,6 +187,13 @@ int main( void ){
 
         case 6:
 
+    // si ya ha fallado 3 veces, no se le deja probar mas
+    if( bloqueado == 1 ){
+        printf("Cierre bloqueado por demasiados intentos.\n");
+        res = 1;
+        break;
+    }
+
     intentos = 0;
 
     do{
@@ -217,6 +225,7 @@ int main( void ){
     }while( intentos < 3 );
 
     printf("Acceso denegado.\n");
+    bloqueado = 1;
 
     res = 1;
     break;
