@@ -1,0 +1,5 @@
+flowchart TD
+    A([Inicio]) --> B[/"Lee res"/]
+    B --> C{"¿res > 120 \no\n res <= 0 \no\n res == str?"}
+    C --Si --> E["Introduce una edad valida"] -->B
+    C --No --> D([FIN])
