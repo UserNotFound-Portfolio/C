@@ -1,0 +1,8 @@
+flowchart TD
+    A([Inicio]) --> B[/"Leer kilometers"/]
+    B-->C{"Es menor o igual a 0,\no string?"}
+    C--SI-->R[/"ERROR"/]-->F(["FINAL"])
+    C--NO-->E{"Es menor o igual a 10?"}
+    E--SI-->G["total = 3 + kilometers"]-->M[/"Mostrar importe total con dos decimales"/]-->F
+    E--NO-->H["total = 3 + 10 + (kilometers - 10) * 0.5"]
+    H-->M
