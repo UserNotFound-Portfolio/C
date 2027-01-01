@@ -7,7 +7,7 @@ int main( void ){
     int c;
         
     while( res != 3 ){
-        printf("Elije una opcion:\n"
+        printf("Elige una opcion:\n"
                 "1. Saludar\n"
                 "2. Contar saludos\n"
                 "3. Salir\n");
