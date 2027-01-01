@@ -1,0 +1,22 @@
+flowchart TD
+    A([Inicio]) --> B["dentro=0\nmaximo=0\nentradas=0"]
+    B-->C[/"Mostrar menu"/]
+    C-->D[/"Leer res"/]
+    D-->E{"Contiene strings,\no\n el numero es <1 o >4?"}
+    E--SI-->V["Opcion no valida"]-->C
+    E--NO-->F{"res == 1?"}
+    F--SI-->G{"Hay 10 personas dentro ya?"}
+    G--NO-->K["+1 dentro\n+1 entradas"]
+    G--SI-->P[/"Sala llena"/]-->C
+    K-->H{"dentro > maximo?"}
+    H--SI-->J["+1 maximo"]-->C
+    H--NO-->C
+    F--NO-->I{"res == 2?"}
+    I--SI-->Z{"dentro == 0?"}
+    Z--SI-->R["No hay nadie"]-->C
+    Z--NO-->X["-1 dentro"]-->C
+    I--NO-->M{"res == 3?"}
+    M--SI-->Q[/"Mostrar estadisticas"/]-->C
+    M--NO-->N{"res == 4?"}
+    N--SI-->S([FIN])
+    N--NO-->C
