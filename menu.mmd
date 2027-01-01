@@ -1,0 +1,14 @@
+flowchart TD
+    A([Inicio]) --> B["saludos = 0"]
+    B --> M[/"Mostrar menu"/]
+    M --> I[/"Leer res"/]
+    I-->Z{"Es res <= 0 o >3?"}
+    Z--SI-->P[/"Opcion no valida"/]-->M
+
+    Z--NO-->E{"Es res == 1?"}
+    E--NO-->D{"Es res == 2?"}
+    E--SI-->S["Saludar"] --> J["+1 saludo"] -->M
+    D--NO-->V{"Es res == 3?"}
+    D--SI-->H[/"Leer saludos"/]-->Q[/"Mostrar saludos"/]-->M
+    V--NO-->M
+    V--SI-->F([FINAL])
