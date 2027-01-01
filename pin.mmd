@@ -1,0 +1,7 @@
+flowchart TD
+    A([INICIO]) --> B["intentos = 0;"] --> C[/"Leer pin"/]
+    C-->D{"es correcto?"}
+    D--SI-->U([FIN])
+    D--NO-->T["+1 intento"]-->Z{"lleva 3 intentos?"}
+    Z--NO-->C
+    Z--SI-->U
