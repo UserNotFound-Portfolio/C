@@ -76,9 +76,7 @@ int main( void ){
         return 0;
         break;
 
-        default:
-        printf("Opcion no valida\n");
-        break;
+        
     }
 
     }while( res != 4 );
